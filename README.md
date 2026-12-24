@@ -1,98 +1,151 @@
-# GlowGuide-AI
-A Multi-Model Beauty and Fashion Assistant Using Machine Learning and Generative AI
-GlowGuide AI -- AI-Powered Beauty & Fashion Assistant
-Author: Maitri Adroja
-Department: Computer Engineering, Marwadi University, Rajkot, India
-GlowGuide AI is a Python-based, web application prototype that combines machine learning and pretrained deep-learning models to assist users with beauty and fashion product discovery. It provides a chatbot for product recommendations, image classification, text completion, text-to-image generation, and a product catalogue viewer through a Gradio interface.
-Features
-AI Chatbot and Product Recommendations
-Classifies a free-text request into a product category using TF-IDF features and Logistic Regression.
-Recommends up to three products using cosine similarity.
-Filters recommendations by the selected category and user-defined budget.
-Includes simple fixed responses for greetings, beauty tips, and help requests.
-Image Classification
-Accepts an uploaded image.
-Uses a pretrained Vision Transformer (ViT) model to display the top three predicted labels and confidence values.
-AI Text Completion
-Uses DistilGPT-2 to continue a user-provided text prompt.
-AI Image Generation
-Uses SD-Turbo to generate an image from a text description.
-Requires a GPU runtime; the research-paper implementation reports a T4 GPU requirement for this feature.
-Product Dataset
-Displays a catalogue of 16 sample products across Skincare, Makeup, Fashion, and Haircare.
-Includes a category distribution chart.
-Technology Stack
-Area                                Technologies
-Programming language                Python 3
-Interface                           Gradio
-Classical machine learning          Scikit-learn: TF-IDF, Logistic Regression, cosine similarity
-Deep learning / models              PyTorch, Hugging Face Transformers, Diffusers
-Pretrained models                   google/vit-base-patch16-224, distilgpt2, stabilityai/sd-turbo
-Data processing                     Pandas, NumPy
-Visualisation                       Matplotlib
-Development environment             Google Colab / Jupyter Notebook
-System Workflow
-The user enters a request and optionally selects a product category and budget.
-The application cleans the text.
-Greeting, tip, and help requests are handled by simple rules.
-Other requests are classified using TF-IDF and Logistic Regression.
-Product descriptions are represented using TF-IDF.
-Cosine similarity ranks products; category and budget filters are applied.
-Up to three matching products are returned.
-The other tabs provide image classification, text completion, image generation, and catalogue visualisation.
-Dataset
-The prototype uses a sample catalogue of 16 products:
-Category      Number of products
-Skincare                       5 Makeup                         5 Fashion                        4 Haircare                       2 Total                 16
-The product catalogue and training queries are small prototype datasets, not a live commercial product database.
-Evaluation Results
-The research-paper evaluation reports:
-Unseen-query intent-classification accuracy: 70% (14 out of 20 test queries).
-Training-query accuracy: 100% on the 15 training queries.
-Leave-one-out cross-validation accuracy: 0% on the 15 training queries.
-Recommendation evaluation: the top-ranked product belonged to the correct category for 14 of 20 test queries.
-These results should be interpreted in light of the small training and test sets. The paper identifies limited training data and vocabulary coverage as major causes of classification errors.
-Repository Structure
-A suggested layout for this GitHub repository:
-GlowGuide-AI/
-├── Notebook/
-│   └── GlowGuide_AI.ipynb
-├── Research-Paper/
-│   └── GlowGuide_AI_Research_Paper.pdf
-├── README.md
-└── requirements.txt
-Adjust the filenames in this structure if your uploaded files use different names.
-How to Run
-The project was developed in a Google Colab notebook. To run it:
-Upload or open GlowGuide_AI.ipynb in Google Colab.
-Run the notebook cells in order, beginning with library installation and imports.
-Allow the notebook to load the catalogue, train the intent classifier, initialise the recommender, and load the required pretrained models.
-Launch the Gradio interface from the notebook.
-For the AI Image Generation tab, select a GPU runtime (the paper specifies a T4 GPU requirement). Other reported features were tested on CPU.
-The exact package versions and setup commands should be taken from the notebook's installation cells if they are specified there.
-Limitations
-The catalogue contains only 16 sample products.
-The intent classifier is trained on only 15 short labelled queries.
-The 20-query test set is small, so the reported 70% accuracy is an estimate.
-TF-IDF similarity does not understand synonyms or semantic meaning well.
-ViT uses general ImageNet classes rather than a beauty- or fashion-specific label set.
-DistilGPT-2 may generate irrelevant or repetitive text.
-Image generation requires a GPU.
-The Gradio public sharing link is temporary while the notebook session is running.
-The prototype does not maintain user profiles or personalised recommendation history.
-Future Improvements
-Expand the catalogue with real product data and images.
-Increase and diversify labelled training queries and use stronger train/test evaluation.
-Explore sentence embeddings for semantic product retrieval.
-Add a fashion-specific image classifier.
-Use image classification results to support product recommendations.
-Add user feedback and history for personalisation.
-Deploy the application on a permanent cloud service.
-Research Paper
-The repository includes the research paper:
-"GlowGuide AI: A Multi-Model Beauty and Fashion Assistant Using Machine Learning and Generative AI."
-See the Research-Paper/ folder for the PDF.
-Author
-Maitri Adroja
-Department of Computer Engineering
-Marwadi University, Rajkot, India
+# ✨ GlowGuide AI – Multi-Model Beauty & Fashion Assistant
+
+**GlowGuide AI** is an AI-powered beauty and fashion assistant that helps users discover suitable beauty, skincare, haircare, and fashion products based on their needs, preferences, and budget.
+
+The application combines Machine Learning, Deep Learning, Natural Language Processing, and Generative AI to provide an interactive shopping assistance experience through a simple web interface.
+
+## 🌟 Key Features
+
+### 1. 🤖 AI Chatbot & Product Recommendation
+- Understands user queries using Natural Language Processing.
+- Predicts product categories using TF-IDF and Logistic Regression.
+- Recommends the top 3 matching products using Cosine Similarity.
+- Filters products according to the user's selected budget.
+- Provides daily beauty tips and helpful responses.
+
+### 2. 🖼️ AI Image Classification
+- Upload an image for AI-powered classification.
+- Uses a pretrained Vision Transformer (ViT) model.
+- Displays the top 3 predicted labels with confidence scores.
+
+### 3. ✍️ AI Text Completion
+- Generates fashion-related text from user prompts.
+- Uses the pretrained DistilGPT-2 language model.
+- Helps users explore fashion ideas and descriptions.
+
+### 4. 🎨 AI Image Generation
+- Generates fashion-related images from text descriptions.
+- Uses the SD-Turbo text-to-image generation model.
+- Requires GPU support for image generation.
+
+### 5. 📊 Product Dataset & Analytics
+- Displays the complete product catalogue.
+- Shows product categories and pricing information.
+- Provides visual category distribution using charts.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Gradio | Interactive web interface |
+| Scikit-learn | Machine Learning |
+| TF-IDF | Text feature extraction |
+| Logistic Regression | Intent classification |
+| Cosine Similarity | Product recommendation |
+| Vision Transformer (ViT) | Image classification |
+| DistilGPT-2 | Text generation |
+| SD-Turbo | AI image generation |
+| Pandas & NumPy | Data processing |
+| Matplotlib | Data visualization |
+| Hugging Face | Pretrained AI models |
+| Google Colab | Development environment |
+
+## 🧠 How It Works
+
+1. The user enters a product-related query.
+2. The system cleans and preprocesses the text.
+3. Logistic Regression predicts the product category using TF-IDF features.
+4. Cosine Similarity identifies relevant products.
+5. The budget filter removes products exceeding the selected price.
+6. The chatbot displays up to three recommended products.
+
+Other AI functionalities operate independently through separate application tabs.
+
+## 📂 Application Modules
+
+The application contains five interactive modules:
+
+- AI Chatbot
+- Image Classification
+- AI Text Completion
+- AI Image Generation
+- Product Dataset & Analytics
+
+## 📊 Machine Learning Evaluation
+
+The intent classifier was evaluated using 20 unseen test queries.
+
+| Evaluation | Accuracy |
+|---|---:|
+| Training Accuracy | 100% |
+| Leave-One-Out Cross-Validation | 0% |
+| Unseen Test Accuracy | 70% |
+
+**Product Recommendation Performance:** The top-ranked product belonged to the correct category for 14 out of 20 unseen test queries.
+
+The evaluation highlights the importance of having a larger and more diverse training dataset.
+
+## 🚀 Installation & Execution
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/your-username/GlowGuide-AI.git
+```
+
+### Step 2: Navigate to the Project
+
+```bash
+cd GlowGuide-AI
+```
+
+### Step 3: Install Dependencies
+
+```bash
+pip install gradio pandas numpy scikit-learn matplotlib transformers diffusers torch
+```
+
+### Step 4: Run the Application
+
+Open the project notebook in **Google Colab** and execute the cells in order.
+
+For AI Image Generation, enable a GPU runtime (T4 GPU recommended).
+
+The Gradio interface generates a temporary public link to access the application.
+
+## ⚙️ System Requirements
+
+- Python 3
+- Google Colab
+- Internet connection for pretrained model downloads
+- CPU for chatbot, classification, and text completion
+- GPU for AI image generation
+
+## 🔮 Future Enhancements
+
+- Expand the product catalogue with real-world product data.
+- Improve intent classification using a larger training dataset.
+- Implement sentence embeddings for semantic product recommendations.
+- Add fashion-specific image classification.
+- Introduce personalized recommendations based on user preferences.
+- Deploy the application on a permanent cloud server.
+
+## 👩‍💻 Developer
+
+**Maitri Adroja**
+
+B.Tech – Computer Engineering  
+Marwadi University, Rajkot, Gujarat, India
+
+## 📌 Project Information
+
+- **Project Name:** GlowGuide AI
+- **Domain:** Artificial Intelligence & Machine Learning
+- **Project Type:** AI-Powered Web Application
+- **Interface:** Gradio
+- **Development Platform:** Google Colab
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
